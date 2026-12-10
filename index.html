@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cottage</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+
+
+<!-- FIRST START TUTORIAL -->
+
+<!-- FIRST START TUTORIAL -->
+<section class="tutorial-screen" id="tutorialScreen" hidden>
+
+  <!-- STEP 1 : WELCOME -->
+  <div class="tutorial-step" id="tutorialStep1">
+    <div class="tutorial-content">
+      <div class="tutorial-decoration">✿ ✧ ✿</div>
+      <p class="small-title">WELCOME TO</p>
+      <h1>MY COTTAGE</h1>
+      <div class="tutorial-room-icon">🏡</div>
+
+      <h2>ようこそ、My Cottageへ。</h2>
+
+      <p class="tutorial-description">
+        ここは、あなたのためだけの小さな世界。<br>
+        日々の記録や予定を残して、<br>
+        自分らしい暮らしを作っていきましょう。
+      </p>
+
+      <button type="button" id="startTutorial">
+        はじめる　✧
+      </button>
+
+      <p class="tutorial-footer">
+        STEP 1 / 3
+      </p>
+    </div>
+  </div>
+
+  <!-- STEP 3 : ROOM COMPLETE -->
+  <div class="tutorial-step" id="tutorialStep3" hidden>
+    <div class="tutorial-content">
+      <div class="tutorial-decoration">✿ ✧ ✿</div>
+      <p class="small-title">YOUR LITTLE WORLD</p>
+
+      <h2>お部屋の準備ができました。</h2>
+
+      <div class="tutorial-room-icon">🏡</div>
+
+      <p class="tutorial-description">
+        あなたの分身と一緒に、<br>
+        My Cottageでの暮らしを始めましょう。
+      </p>
+
+      <button type="button" id="enterHome">
+        お部屋に入る　✧
+      </button>
+
+      <p class="tutorial-footer">
+        STEP 3 / 3
+      </p>
+    </div>
+  </div>
+
+</section>
+<!-- END FIRST START TUTORIAL -->
+
+<!-- END FIRST START TUTORIAL -->
+
+
+  <header class="header">
+    <div class="pixel-icon">✿</div>
+    <h1>MY COTTAGE</h1>
+    <p>MY LITTLE PRIVATE WORLD</p>
+  </header>
+
+<main>
+
+
+<nav class="menu">
+  <button class="menu-item active" data-page="home">
+    🏡 HOME
+  </button>
+  <button class="menu-item" data-page="diary">
+    📖 DIARY
+  </button>
+  <button class="menu-item" data-page="schedule">
+    🕰 SCHEDULE
+  </button>
+  <button class="menu-item" data-page="health">
+    ♡ HEALTH
+  </button>
+  <button class="menu-item" data-page="wallet">
+    🪙 WALLET
+  </button>
+  <button class="menu-item" data-page="character">
+    ✧ MY CHARACTER
+  </button>
+</nav>
+
+
+  <section class="page active" id="home">
+    <div class="welcome">
+      <p class="small-title">WELCOME HOME</p>
+      <h2>おかえりなさい。</h2>
+      <p id="today"></p>
+      <div class="pixel-room">
+        <div class="pixel-window">
+          <div class="window-cross"></div>
+        </div>
+        <div class="pixel-shelf">▥<br>▤<br>▥</div>
+        <div class="pixel-bed">
+          <div class="pillow"></div>
+          <div class="blanket"></div>
+        </div>
+        <div class="pixel-rug"></div>
+        <div class="pixel-table">
+          <div class="table-top"></div>
+          <div class="table-leg"></div>
+        </div>
+        <div class="pixel-flower">✿</div>
+      </div>
+      <p>Take a little rest.</p>
+    </div>
+  </section>
+
+  <section class="page" id="diary">
+    <h2>MY DIARY</h2>
+    <p>今日の出来事を書き留めよう。</p>
+    <input type="date" id="diaryDate">
+    <textarea id="diaryText" placeholder="今日はどんな一日だった？"></textarea>
+    <button class="action-button" id="saveDiary">日記を保存</button>
+    <h3>過去の日記</h3>
+    <div id="diaryList"></div>
+  </section>
+
+  <section class="page" id="schedule">
+    <h2>MY SCHEDULE</h2>
+    <p>今日の予定を時間ごとに管理しよう。</p>
+    <input type="date" id="scheduleDate">
+    <div class="input-row">
+      <input type="time" id="scheduleTime">
+      <input type="text" id="scheduleTitle" placeholder="予定を入力">
+    </div>
+    <button class="action-button" id="addSchedule">＋ 予定を追加</button>
+    <div id="scheduleList"></div>
+  </section>
+
+  <section class="page" id="health">
+    <h2>MY HEALTH</h2>
+    <p>自分のコンディションを大切に。</p>
+    <label>睡眠時間</label>
+    <input type="number" id="sleepHours" min="0" max="24" step="0.5" placeholder="睡眠時間">
+    <label>今日の体調</label>
+    <select id="condition">
+      <option value="元気">元気</option>
+      <option value="ふつう">ふつう</option>
+      <option value="少し疲れた">少し疲れた</option>
+      <option value="休みたい">休みたい</option>
+    </select>
+    <label>今日の気分</label>
+    <select id="mood">
+      <option value="うれしい">うれしい</option>
+      <option value="ふつう">ふつう</option>
+      <option value="落ち着かない">落ち着かない</option>
+      <option value="悲しい">悲しい</option>
+    </select>
+    <button class="action-button" id="saveHealth">記録を保存</button>
+    <div id="healthList"></div>
+  </section>
+
+  <section class="page" id="wallet">
+    <h2>MY WALLET</h2>
+    <p>日々のお金の記録。</p>
+    <input type="date" id="moneyDate">
+    <select id="moneyType">
+      <option value="支出">支出</option>
+      <option value="収入">収入</option>
+    </select>
+    <input type="text" id="moneyName" placeholder="内容">
+    <input type="number" id="moneyAmount" min="1" placeholder="金額（円）">
+    <select id="moneyCategory">
+      <option>食費</option>
+      <option>交通費</option>
+      <option>日用品</option>
+      <option>趣味</option>
+      <option>交際費</option>
+      <option>その他</option>
+    </select>
+    <button class="action-button" id="addMoney">＋ 記録する</button>
+    <div id="moneySummary"></div>
+    <div id="moneyList"></div>
+  </section>
+
+
+<!-- MY CHARACTER -->
+<section class="page" id="character">
+
+  <h2>MY CHARACTER</h2>
+  <p>自分だけの小さな分身を作ろう。</p>
+
+  <div class="character-creator">
+
+    <!-- キャラクタープレビュー -->
+    <div class="character-preview-area">
+      <h3>MY AVATAR</h3>
+
+      <div class="character-preview" id="characterPreview">
+        <div class="character-placeholder">
+          ✧
+          <p>YOUR CHARACTER</p>
+        </div>
+      </div>
+
+      <input
+        type="text"
+        id="characterName"
+        placeholder="キャラクターの名前"
+        maxlength="20"
+      >
+
+<div class="appearance-selector">
+  <h4>APPEARANCE TYPE</h4>
+  <div class="appearance-buttons">
+    <button type="button" data-appearance="girl">女の子風</button>
+    <button type="button" data-appearance="boy">男の子風</button>
+    <button type="button" data-appearance="androgynous">中性的</button>
+  </div>
+</div>
+
+    </div>
+
+
+
+    <!-- パーツ選択エリア -->
+    <div class="character-edit-area">
+
+      <h3>PARTS SELECT</h3>
+
+      <div class="character-tabs">
+        <button type="button" class="character-tab active" data-part="base">
+          ベース
+        </button>
+        <button type="button" class="character-tab" data-part="hair">
+          髪
+        </button>
+        <button type="button" class="character-tab" data-part="face">
+          顔
+        </button>
+        <button type="button" class="character-tab" data-part="clothes">
+       
+          服
+        </button>
+        <button type="button" class="character-tab" data-part="accessories">
+          小物
+        </button>
+        <button type="button" class="character-tab" data-part="other">
+          その他
+        </button>
+      </div>
+
+      <!-- ベース -->
+      <div class="character-part" id="part-base">
+        <h4>肌の色</h4>
+        <div class="part-options" id="skinOptions"></div>
+
+        <h4>体型</h4>
+        <div class="part-options" id="bodyOptions"></div>
+      </div>
+
+      <!-- 髪 -->
+      <div class="character-part" id="part-hair" hidden>
+        <h4>髪型</h4>
+        <div class="part-options" id="hairStyleOptions"></div>
+
+        <h4>髪色</h4>
+        <div class="part-options" id="hairColorOptions"></div>
+
+        <h4>前髪</h4>
+        <div class="part-options" id="bangsOptions"></div>
+      </div>
+
+      <!-- 顔 -->
+      <div class="character-part" id="part-face" hidden>
+        <h4>目</h4>
+        <div class="part-options" id="eyeOptions"></div>
+
+        <h4>目の色</h4>
+        <div class="part-options" id="eyeColorOptions"></div>
+
+        <h4>口・表情</h4>
+        <div class="part-options" id="expressionOptions"></div>
+      </div>
+        
+
+      <!-- 服 -->
+
+      <div class="character-part" id="part-clothes" hidden>
+        <h4>服の種類</h4>
+        <div class="part-options" id="clothesOptions"></div>
+
+        <h4>服の色</h4>
+        <div class="part-options" id="clothesColorOptions"></div>
+
+        <h4>靴</h4>
+        <div class="part-options" id="shoesOptions"></div>
+      </div>
+
+      <!-- 小物 -->
+      <div class="character-part" id="part-accessories" hidden>
+        <h4>アクセサリー</h4>
+        <div class="part-options" id="accessoryOptions"></div>
+
+        <h4>頭につけるもの</h4>
+        <div class="part-options" id="headAccessoryOptions"></div>
+      </div>
+
+      <!-- その他 -->
+      <div class="character-part" id="part-other" hidden>
+        <h4>追加パーツ</h4>
+        <div class="part-options" id="otherOptions"></div>
+      </div>
+
+    </div>
+
+       
+  <!-- 操作ボタン -->
+  <div class="character-actions">
+    <button type="button" id="randomCharacter">
+      🎲 ランダムで作る
+    </button>
+
+    <button type="button" id="resetCharacter">
+      ↻ リセット
+    </button>
+
+    <button type="button" id="saveCharacter">
+      ♡ 保存する
+    </button>
+  </div>
+
+</section>
+
+
+  <p class="footer-text">✦ A LITTLE WORLD OF MY OWN ✦</p>
+
+</main>
+
+  </body>
+</html>
+
+
